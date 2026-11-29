@@ -2,6 +2,12 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   basePath: '/payroll',
+  async rewrites() {
+    return [{
+      source: '/_vercel/insights/:path*',
+      destination: `https://${process.env.VERCEL_URL || 'thefount-calculator.vercel.app'}/_vercel/insights/:path*`,
+    }];
+  },
   async redirects() {
     return [
       {
